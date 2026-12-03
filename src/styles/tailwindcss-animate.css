@@ -1,5 +1,6 @@
 /* biome-ignore-all lint/suspicious/noDuplicateProperties: . */
 /* biome-ignore-all lint/suspicious/noDuplicateCustomProperties: . */
+/* biome-ignore-all lint/style/noDescendingSpecificity: each @utility compiles to its own class, cross-block comparison is a false positive */
 
 /**
  * TailwindCSS v4.0 compatible replacement for `tailwindcss-animate`.
