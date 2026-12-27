@@ -1,0 +1,12 @@
+min_version = "2026.12.0"
+
+[settings]
+# Node comes from .node-version, pnpm from packageManager in package.json
+idiomatic_version_file_enable_tools = ["node", "pnpm"]
+
+[tools]
+bun = "1.5.0"
+
+[env]
+# Use the repo's own turbo and biome
+_.path = ["{{config_root}}/node_modules/.bin"]
