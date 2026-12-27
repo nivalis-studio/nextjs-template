@@ -12,8 +12,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   typedRoutes: true,
   partialPrefetching: true,
-  experimental: {
-    browserDebugInfoInTerminal: true,
+  logging: {
+    browserToTerminal: true,
   },
   images: {
     ...(isDev ? { dangerouslyAllowLocalIP: true } : {}),
