@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   typedRoutes: true,
   partialPrefetching: true,
+  experimental: {
+    browserDebugInfoInTerminal: true,
+  },
   images: {
     ...(isDev ? { dangerouslyAllowLocalIP: true } : {}),
     formats: ['image/avif', 'image/webp'],
