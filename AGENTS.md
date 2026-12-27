@@ -58,7 +58,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Next.js 16 (App Router), React 19, TypeScript (strict)
 - Tailwind CSS v4 via `@tailwindcss/postcss` and `src/styles/globals.css`
 - Biome for lint/format, Lefthook git hooks, Commitlint
-- Turborepo caching, pnpm 11, Node 24
+- Turborepo caching, pnpm 11, Node 26
 - Dependency versions are centralized in `pnpm-workspace.yaml` under `catalog:`; `package.json` references them as `"catalog:"`
 - The catalog also pins packages that are not installed (`ai`, `@ai-sdk/openai`, `workflow`, `prisma`, `better-auth`, ...). Install one with `pnpm add <name>@catalog:`. `workflow` also needs `{ "name": "workflow" }` under `plugins` in `tsconfig.json`.
 
@@ -66,7 +66,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Install: `pnpm install`
 - Dev: `pnpm dev`
-- Typecheck: `pnpm ts` (fast, via `tsgo`) — or `pnpm tsc` for stock `tsc`
+- Typecheck: `pnpm ts` (generates route types, then runs `tsc`)
 - Lint: `pnpm lint` (or `pnpm lint:fix`)
 - Build/Run: `pnpm build && pnpm start`
 
@@ -189,3 +189,11 @@ This template ships without a test runner configured. When a change warrants a t
 - Scripts/binaries: console allowed; `process.env` allowed.
 - Stories: unused imports/vars allowed. Decls (`*.d.ts`): unused/undeclared allowed.
 - Generated/minified/docs/env: linter/formatter disabled.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
