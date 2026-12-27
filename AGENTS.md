@@ -60,6 +60,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Biome for lint/format, Lefthook git hooks, Commitlint
 - Turborepo caching, pnpm 11, Node 24
 - Dependency versions are centralized in `pnpm-workspace.yaml` under `catalog:`; `package.json` references them as `"catalog:"`
+- The catalog also pins packages that are not installed (`ai`, `@ai-sdk/openai`, `workflow`, `prisma`, `better-auth`, ...). Install one with `pnpm add <name>@catalog:`. `workflow` also needs `{ "name": "workflow" }` under `plugins` in `tsconfig.json`.
 
 ## Getting Started
 

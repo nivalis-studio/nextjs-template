@@ -18,15 +18,12 @@
 		"ts": "next typegen && tsc --noEmit"
 	},
 	"dependencies": {
-		"@ai-sdk/openai": "catalog:",
 		"@base-ui/react": "catalog:",
 		"@vercel/analytics": "catalog:",
 		"@vercel/config": "catalog:",
-		"ai": "catalog:",
 		"babel-plugin-react-compiler": "catalog:",
 		"class-variance-authority": "catalog:",
 		"clsx": "catalog:",
-		"dotenv": "catalog:",
 		"lucide-react": "catalog:",
 		"next": "catalog:",
 		"postcss": "catalog:",
@@ -36,14 +33,12 @@
 		"sonner": "catalog:",
 		"tailwind-merge": "catalog:",
 		"turbo": "catalog:",
-		"workflow": "catalog:",
 		"zod": "catalog:"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "catalog:",
 		"@commitlint/cli": "catalog:",
 		"@commitlint/config-conventional": "catalog:",
-		"@effect/language-service": "catalog:",
 		"@nivalis/biome-config": "catalog:",
 		"@tailwindcss/postcss": "catalog:",
 		"@tailwindcss/typography": "catalog:",
