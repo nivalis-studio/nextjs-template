@@ -62,6 +62,27 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Dependency versions are centralized in `pnpm-workspace.yaml` under `catalog:`; `package.json` references them as `"catalog:"`
 - The catalog also pins packages that are not installed (`ai`, `@ai-sdk/openai`, `workflow`, `prisma`, `better-auth`, ...). Install one with `pnpm add <name>@catalog:`. `workflow` also needs `{ "name": "workflow" }` under `plugins` in `tsconfig.json`.
 
+## Starting a new project
+
+Do this right after scaffolding, then delete this section. Ask the user for any value you don't know.
+
+- [ ] `package.json`: replace the `@nivalis/template` name.
+- [ ] `src/constants/seo.ts`: set `title`, `description` and `baseUrl` (used by the metadata, `robots.ts` and `sitemap.ts`).
+- [ ] `src/app/layout.tsx`: set `lang`, and drop the `dark` and `font-mono` classes if the design doesn't want them.
+- [ ] `src/app/icon.tsx`: replace the Nivalis logo.
+- [ ] `src/app/error.tsx` and `src/app/not-found.tsx`: translate the text if the site isn't in English.
+- [ ] `README.md`: describe the project instead of the template.
+
+### Inside a monorepo
+
+When scaffolding into an existing workspace (e.g. `apps/www`), pass `--skip-install --disable-git` to `create-next-app`. The workspace root owns the repo-level tooling, so check that the root has its own version of each file below, then:
+
+- Delete from the app: `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `biome.json`, `lefthook.yml`, `commitlint.config.mjs`, `taze.config.ts`, `.github`, `.vscode`, `.zed`, `.editorconfig`, `.gitattributes`, `.node-version`, `README.md`.
+- Before deleting `pnpm-workspace.yaml`, copy the `catalog` and `allowBuilds` entries the app needs to the root one. Where both pin a version, the root wins.
+- In `package.json`, rename the package to the workspace scope and remove `packageManager`, `engines`, the `prepare` script, and the root-level packages: `turbo`, `taze`, `lefthook`, `@commitlint/*`, `@biomejs/biome`, `@nivalis/biome-config`.
+- In `turbo.json`, add `"extends": ["//"]` and keep only the build `inputs` and `env`. `dependsOn` and `outputs` belong in the root file.
+- Keep `AGENTS.md`, `CLAUDE.md`, `.gitignore`, `vercel.ts` and the Next.js, PostCSS, Tailwind and TypeScript configs in the app.
+
 ## Getting Started
 
 - Install: `pnpm install`
