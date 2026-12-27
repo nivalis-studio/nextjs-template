@@ -77,7 +77,7 @@ Do this right after scaffolding, then delete this section. Ask the user for any 
 
 When scaffolding into an existing workspace (e.g. `apps/www`), pass `--skip-install --disable-git` to `create-next-app`. The workspace root owns the repo-level tooling, so check that the root has its own version of each file below, then:
 
-- Delete from the app: `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `biome.json`, `lefthook.yml`, `commitlint.config.mjs`, `taze.config.ts`, `.github`, `.vscode`, `.zed`, `.editorconfig`, `.gitattributes`, `.node-version`, `README.md`.
+- Delete from the app: `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `biome.json`, `lefthook.yml`, `commitlint.config.mjs`, `taze.config.ts`, `.github`, `.vscode`, `.zed`, `.editorconfig`, `.gitattributes`, `.node-version`, `mise.toml`, `README.md`.
 - Before deleting `pnpm-workspace.yaml`, copy the `catalog` and `allowBuilds` entries the app needs to the root one. Where both pin a version, the root wins.
 - In `package.json`, rename the package to the workspace scope and remove `packageManager`, `engines`, the `prepare` script, and the root-level packages: `turbo`, `taze`, `lefthook`, `@commitlint/*`, `@biomejs/biome`, `@nivalis/biome-config`.
 - In `turbo.json`, add `"extends": ["//"]` and keep only the build `inputs` and `env`. `dependsOn` and `outputs` belong in the root file.
