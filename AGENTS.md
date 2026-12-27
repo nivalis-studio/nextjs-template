@@ -58,7 +58,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Next.js 16 (App Router), React 19, TypeScript (strict)
 - Tailwind CSS v4 via `@tailwindcss/postcss` and `src/styles/globals.css`
 - Biome for lint/format, Lefthook git hooks, Commitlint
-- Turborepo caching, pnpm 11, Node 26
+- Turborepo caching, pnpm 12, Node 26
 - Dependency versions are centralized in `pnpm-workspace.yaml` under `catalog:`; `package.json` references them as `"catalog:"`
 - The catalog also pins packages that are not installed (`ai`, `@ai-sdk/openai`, `workflow`, `prisma`, `better-auth`, ...). Install one with `pnpm add <name>@catalog:`. `workflow` also needs `{ "name": "workflow" }` under `plugins` in `tsconfig.json`.
 
