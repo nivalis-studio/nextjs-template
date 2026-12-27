@@ -7,11 +7,13 @@ minimumReleaseAge: 10080
 
 allowBuilds:
   "@nestjs/core": true
+  "@prisma/engines": true
   "@swc/core": true
   cbor-extract: true
   esbuild: true
   lefthook: true
   msw: true
+  prisma: true
   sharp: true
 
 catalog:
