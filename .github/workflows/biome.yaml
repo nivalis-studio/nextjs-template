@@ -8,10 +8,11 @@ on:
 
 jobs:
   biome:
-    uses: nivalis-studio/biome-config/.github/workflows/biome-insights-artifact.yaml@main
+    uses: nivalis-studio/biome-config/.github/workflows/biome-insights-artifact.yaml@feat/insights-on-push
     permissions:
       contents: read
       issues: write
       pull-requests: write
     with:
       shared-config-version: "2.4.10"
+      config-ref: feat/insights-on-push
