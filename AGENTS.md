@@ -28,7 +28,7 @@ Source comments explain *why this code is shaped the way it is* — not what was
 
 ### Commits
 
-- **Commit only when the user asks.** Don't leave the tree broken between commits — every commit should type-check (`pnpm ts`) and lint (`pnpm lint`).
+- **Commit without asking** once the change is finished and its checks pass. Don't leave the tree broken between commits — every commit should type-check (`pnpm ts`) and lint (`pnpm lint`).
 - **Conventional commits are required** (`feat:`, `fix:`, `refactor:`, `chore:`, etc.) — enforced by commitlint + lefthook on `commit-msg`.
 - **Messages explain _why_, not _what_.** The diff shows what changed; capture the motivation, constraint, or bug.
 - **Prefer fine-grained history.** Commits as small as possible while still self-contained.
