@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: '404 Not Found',
+  title: '404 Page introuvable',
 };
 
 const Page = () => {
@@ -12,7 +12,7 @@ const Page = () => {
           404
         </h1>
         <h2 className='text-muted-foreground mt-2 sm:mt-0'>
-          This page could not be found.
+          Cette page est introuvable.
         </h2>
       </div>
     </div>

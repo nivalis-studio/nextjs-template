@@ -15,13 +15,13 @@ const Page = ({ error, unstable_retry: retry }: ErrorProps) => {
 
   return (
     <div className='flex h-full min-h-screen flex-col items-center justify-center gap-6'>
-      <title>500 Unexpected Error</title>
+      <title>500 Erreur inattendue</title>
       <div className='flex flex-col items-center justify-center px-4 text-center sm:flex-row'>
         <h1 className='text-2xl font-extrabold tracking-tight sm:mr-6 sm:border-r sm:pr-6 sm:text-3xl'>
           500
         </h1>
         <h2 className='text-muted-foreground mt-2 sm:mt-0'>
-          An unexpected error occurred.
+          Une erreur inattendue s’est produite.
         </h2>
       </div>
       <button
@@ -29,7 +29,7 @@ const Page = ({ error, unstable_retry: retry }: ErrorProps) => {
         onClick={retry}
         type='button'
       >
-        Try again
+        Réessayer
       </button>
     </div>
   );

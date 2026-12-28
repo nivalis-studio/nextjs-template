@@ -10,14 +10,16 @@ export const metadata: Metadata = {
   title: { default: seo.title, template: `%s | ${seo.title}` },
   description: seo.description,
   metadataBase: new URL(seo.baseUrl),
+  // Next fills the Open Graph title and description from each page's own.
+  openGraph: { type: 'website', locale: 'fr_FR', siteName: seo.title },
 };
 
 const Layout = ({ children }: PropsWithChildren) => {
   return (
     <html
-      className={cn('dark font-mono', fonts)}
+      className={cn('font-mono', fonts)}
       data-scroll-behavior='smooth'
-      lang='en'
+      lang='fr'
     >
       <body className='relative'>
         <div className='relative isolate container mx-auto flex min-h-svh flex-col'>
