@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   typedRoutes: true,
   partialPrefetching: true,
+  // Lets a phone on the same Wi-Fi run the dev site: without it, Next blocks its
+  // dev connection and the page never hydrates. Ignored in production.
+  allowedDevOrigins: ['192.168.*.*'],
   logging: {
     browserToTerminal: true,
   },
