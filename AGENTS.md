@@ -39,7 +39,6 @@ Source comments explain *why this code is shaped the way it is* — not what was
 - Do not change Node/pnpm versions or tooling without confirmation.
 - Keep changes within `src/` unless config/docs require edits.
 - Avoid creating new global state without design review; prefer local component state or server actions.
-- Run `pnpm ts` and `pnpm lint` before handing off. Write code that passes the Biome config on the first run; use `biome check --write` (`pnpm lint:fix`) to auto-fix.
 - If adding new images/fonts, ensure they're committed and referenced correctly.
 
 <!-- BEGIN:nextjs-agent-rules -->
@@ -59,7 +58,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Tailwind CSS v4 via `@tailwindcss/postcss` and `src/styles/globals.css`
 - Biome for lint/format, Lefthook git hooks, Commitlint
 - Turborepo caching, pnpm 12, Node 26
-- Dependency versions are centralized in `pnpm-workspace.yaml` under `catalog:`; `package.json` references them as `"catalog:"`
 - The catalog also pins packages that are not installed (`ai`, `@ai-sdk/openai`, `workflow`, `prisma`, `better-auth`, ...). Install one with `pnpm add <name>@catalog:`. `workflow` also needs `{ "name": "workflow" }` under `plugins` in `tsconfig.json`.
 
 ## Starting a new project
@@ -88,7 +86,7 @@ When scaffolding into an existing workspace (e.g. `apps/www`), pass `--skip-inst
 - Install: `pnpm install`
 - Dev: `pnpm dev`
 - Typecheck: `pnpm ts` (generates route types, then runs `tsc`)
-- Lint: `pnpm lint` (or `pnpm lint:fix`)
+- Lint: `pnpm lint` (or `pnpm lint:fix`). The pre-commit hook auto-fixes staged files, then typechecks.
 - Build/Run: `pnpm build && pnpm start`
 
 ## Testing
@@ -101,7 +99,7 @@ This template ships without a test runner configured. When a change warrants a t
 
 ## Styling
 
-- Tailwind v4 is configured in CSS. Primary entry: `src/styles/globals.css`.
+- Tailwind v4 is configured in CSS. Primary entry: `src/styles/globals.css`; `tailwind.config.ts` stays empty.
 - Size full-height sections with `svh`, not `dvh`: with `dvh` the page shifts mid-scroll as a phone's address bar hides.
 - Easing curves are theme tokens: use `ease-out-quint` or `var(--ease-out-quint)`.
 - Use the `cn` helper from `@/lib/classnames` to merge classes.
@@ -111,10 +109,12 @@ This template ships without a test runner configured. When a change warrants a t
 
 ## Environment Variables
 
-- Define and validate env in `src/env.ts` using Zod.
-- Mirror any new variables in `turbo.json` under `tasks.build.env`.
-- Client exposure requires the `NEXT_PUBLIC_` prefix and must be present in the client schema.
-- On invalid env, the app throws early to avoid undefined behavior.
+To add a variable:
+
+1. In `src/env.ts`, add it to `serverSchema` or `clientSchema`, and to `processEnv`. Client variables need the `NEXT_PUBLIC_` prefix.
+2. In `turbo.json`, add it to `tasks.build.env`.
+
+Import validators by name from `zod/mini`, as `src/env.ts` does: the `z` object adds about 250 KB to the client bundle.
 
 ## Server vs Client
 
@@ -122,33 +122,22 @@ This template ships without a test runner configured. When a change warrants a t
 - Mark client components with `'use client'` only when necessary.
 - Use `server-only` for server-only modules when appropriate.
 
-## Performance & Build
+## Caching and Navigation
 
-- Turborepo caches `.next/**` and tracks env inputs from `turbo.json`.
-- Tailwind v4 compiles from CSS directives; `tailwind.config.ts` is minimal by design.
+`next.config.ts` turns on `cacheComponents` and `partialPrefetching`, which change several Next.js defaults:
 
-## Common Tasks
-
-- Add an API route: create `route.ts` under `src/app/api/<name>` and export HTTP methods (`GET`, `POST`, ...).
-- Add a page: create a segment folder in `src/app` with `page.tsx` and optional `layout.tsx`.
-- Add a component: place in `src/components`, import via `@/components/*`. For shadcn, follow `components.json` aliases.
-- Add an env var: update `src/env.ts` (schema), add to `turbo.json` env list, and pass through `process.env` where needed.
-
-## Troubleshooting
-
-- Module resolution: `@/*` maps to `src/*`; there is no `baseUrl`.
-- Env errors: ensure variables exist and are added to both schema and `turbo.json`.
-- Styling not applied: confirm `globals.css` is imported in `src/app/layout.tsx`.
-
-## Linting, Formatting, Commits
-
-- Lint/format with Biome: `pnpm lint` or `pnpm lint:fix`.
-- Git hooks via Lefthook auto-fix staged files and enforce commit messages.
-- Use Conventional Commits (Commitlint is configured).
+- Data is uncached by default. Cache it with `'use cache'` plus `cacheLife`/`cacheTag`, or read it inside `<Suspense>`. Uncached reads outside both fail the build.
+- Read request data (`cookies()`, `headers()`, `searchParams`, and `params` not covered by `generateStaticParams`) inside `<Suspense>` too.
+- The segment exports `dynamic`, `dynamicParams`, `revalidate`, `fetchCache` and `runtime` fail the build. `node_modules/next/dist/docs/app/guides/migrating-to-cache-components.md` gives the replacement for each.
+- `generateStaticParams` must return at least one entry.
+- Pages stay mounted but hidden after navigating away, so forms and open dialogs keep their state. Reset them explicitly; see `node_modules/next/dist/docs/app/guides/preserving-ui-state.md`.
+- Links prefetch only the route's static shell. Use `<Link prefetch={true}>` to also prefetch what depends on the URL.
 
 ## Project Conventions
 
 - Module format: ESM (`"type": "module"`). Prefer `import`/`export`.
+- Imports: `@/*` maps to `src/*`; there is no `baseUrl`.
+- Components: place in `src/components`. For shadcn, follow the `components.json` aliases.
 - Routing: Use App Router under `src/app`. Keep routes colocated by segment folders.
 - Errors: `src/app/error.tsx` and `src/app/not-found.tsx` are global pages.
 - Metadata: Set via `export const metadata` in layouts/pages. Set `alternates.canonical` per page, never in the root layout: pages that don't override it would claim to be the home page.
