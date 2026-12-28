@@ -1,5 +1,1 @@
-export const wait = (seconds: number) => {
-  debugger;
-
-  return seconds * 1234;
-};
+export const isNumber = (text: string) => /^\d+$/.test(text);
