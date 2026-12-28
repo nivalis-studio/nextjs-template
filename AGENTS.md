@@ -68,9 +68,9 @@ Do this right after scaffolding, then delete this section. Ask the user for any 
 
 - [ ] `package.json`: replace the `@nivalis/template` name.
 - [ ] `src/constants/seo.ts`: set `title`, `description` and `baseUrl` (used by the metadata, `robots.ts` and `sitemap.ts`).
-- [ ] `src/app/layout.tsx`: set `lang`, and drop the `dark` and `font-mono` classes if the design doesn't want them.
+- [ ] `src/app/layout.tsx`: the site is French and light by default. Change `lang` and the Open Graph `locale` for another language, add the `dark` class for a dark site, and drop `font-mono` if the design doesn't want it.
 - [ ] `src/app/icon.tsx`: replace the Nivalis logo.
-- [ ] `src/app/error.tsx` and `src/app/not-found.tsx`: translate the text if the site isn't in English.
+- [ ] `src/app/error.tsx` and `src/app/not-found.tsx`: translate the text if the site isn't in French.
 - [ ] `README.md`: describe the project instead of the template.
 
 ### Inside a monorepo
@@ -102,9 +102,11 @@ This template ships without a test runner configured. When a change warrants a t
 ## Styling
 
 - Tailwind v4 is configured in CSS. Primary entry: `src/styles/globals.css`.
+- Size full-height sections with `svh`, not `dvh`: with `dvh` the page shifts mid-scroll as a phone's address bar hides.
+- Easing curves are theme tokens: use `ease-out-quint` or `var(--ease-out-quint)`.
 - Use the `cn` helper from `@/lib/classnames` to merge classes.
 - Prefer Tailwind utilities and CSS variables over inline styles.
-- Dark mode uses the `.dark` class. `layout.tsx` sets initial classes.
+- Dark mode uses the `.dark` class. The site is light by default; add `dark` to `<html>` in `layout.tsx` to turn it on.
 - Fonts: Inter + local Geist Sans/Mono via `@/fonts`.
 
 ## Environment Variables
@@ -134,7 +136,7 @@ This template ships without a test runner configured. When a change warrants a t
 
 ## Troubleshooting
 
-- Module resolution: remember baseUrl is `src` with `@/*` alias.
+- Module resolution: `@/*` maps to `src/*`; there is no `baseUrl`.
 - Env errors: ensure variables exist and are added to both schema and `turbo.json`.
 - Styling not applied: confirm `globals.css` is imported in `src/app/layout.tsx`.
 
@@ -147,10 +149,11 @@ This template ships without a test runner configured. When a change warrants a t
 ## Project Conventions
 
 - Module format: ESM (`"type": "module"`). Prefer `import`/`export`.
-- Paths: Base URL is `src`. Use `@/` alias (e.g. `@/lib/classnames`).
+- Paths: always import with `@/*`, which maps to `src/*` (e.g. `@/lib/classnames`), even for files in the same folder. Lint rejects relative imports.
 - Routing: Use App Router under `src/app`. Keep routes colocated by segment folders.
 - Errors: `src/app/error.tsx` and `src/app/not-found.tsx` are global pages.
-- Metadata: Set via `export const metadata` in layouts/pages.
+- Metadata: Set via `export const metadata` in layouts/pages. Set `alternates.canonical` per page, never in the root layout: pages that don't override it would claim to be the home page.
+- Prerendering: never read the clock or a random value while rendering a client component. It can drop the page body from the static HTML; set it in an event or effect.
 
 **For Agents**
 

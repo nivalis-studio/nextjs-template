@@ -1,4 +1,21 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
-	"extends": ["@nivalis/biome-config"]
+	"extends": ["@nivalis/biome-config"],
+	"linter": {
+		"rules": {
+			"style": {
+				"noRestrictedImports": {
+					"level": "error",
+					"options": {
+						"patterns": [
+							{
+								"group": ["./**", "../**"],
+								"message": "Import with the @/ alias instead of a relative path."
+							}
+						]
+					}
+				}
+			}
+		}
+	}
 }
