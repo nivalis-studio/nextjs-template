@@ -10,6 +10,7 @@ export function generateImageMetadata() {
 
 export default async function Icon({ id }: { id: Promise<string> }) {
   const px = Number(await id);
+
   return new ImageResponse(
     <div
       style={{

@@ -18,7 +18,6 @@ const serialize = (data: unknown) => {
 export const JsonLd = <T extends Thing>({ json, id }: JsonLdProps<T>) => {
   return (
     <script
-      /** biome-ignore lint/security/noDangerouslySetInnerHtml: okay here */
       dangerouslySetInnerHTML={{ __html: serialize(json) }}
       id={id}
       type='application/ld+json'
